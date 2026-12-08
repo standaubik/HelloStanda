@@ -6,7 +6,7 @@ import kotlin.test.assertEquals
 class SharedCommonTest {
 
     @Test
-    fun example() {
-        assertEquals(3, 1 + 2)
+    fun greetsStandaInCzech() {
+        assertEquals("Ahoj Stando, iOS 18.2!", sayHello("iOS 18.2"))
     }
 }
