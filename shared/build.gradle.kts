@@ -18,6 +18,9 @@ kotlin {
         }
     }
     jvm()
+    wasmJs {
+        browser()
+    }
     android {
         namespace = "cz.ubik.hello.shared"
         compileSdk {
