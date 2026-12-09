@@ -30,7 +30,7 @@ import hellostanda.shared.generated.resources.compose_multiplatform
 
 @Composable
 @Preview
-fun App() {
+fun App(nativeInsets: (() -> String)? = null) {
     MaterialTheme {
         var showContent by rememberSaveable { mutableStateOf(false) }
         var text by rememberSaveable { mutableStateOf("") }
@@ -62,6 +62,7 @@ fun App() {
             Button(onClick = { showContent = !showContent }) {
                 Text("Klikni na mě!")
             }
+            InsetsDebug(nativeInsets) // DOČASNÁ DIAGNOSTIKA
             AnimatedVisibility(showContent) {
                 val greeting = remember { Greeting().greet() }
                 Column(
