@@ -39,6 +39,9 @@ fun App() {
         var showContent by rememberSaveable { mutableStateOf(false) }
         var text by rememberSaveable { mutableStateOf("") }
         var showGreetingDialog by rememberSaveable { mutableStateOf(false) }
+        // DOČASNÁ DIAGNOSTIKA: dialog se na iOS nezavírá
+        var okClicks by remember { mutableStateOf(0) }
+        var dismissRequests by remember { mutableStateOf(0) }
         Column(
             modifier = Modifier
                 .background(MaterialTheme.colorScheme.primaryContainer)
@@ -75,13 +78,14 @@ fun App() {
                     Text("Ukaž verzi")
                 }
             }
+            Text("[diag] dialog=$showGreetingDialog OK=$okClicks mimo=$dismissRequests") // DOČASNÁ DIAGNOSTIKA
             if (showGreetingDialog) {
                 AlertDialog(
-                    onDismissRequest = { showGreetingDialog = false },
+                    onDismissRequest = { dismissRequests++; showGreetingDialog = false },
                     title = { Text("Pozdrav") },
-                    text = { Text("Ahoj, ${text.trim()}!") },
+                    text = { Text("Ahoj, ${text.trim()}!\n[diag] OK=$okClicks mimo=$dismissRequests") },
                     confirmButton = {
-                        TextButton(onClick = { showGreetingDialog = false }) {
+                        TextButton(onClick = { okClicks++; showGreetingDialog = false }) {
                             Text("OK")
                         }
                     },
