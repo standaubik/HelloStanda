@@ -3,16 +3,20 @@ package cz.ubik.hello
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.safeContentPadding
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextField
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.runtime.*
@@ -34,6 +38,7 @@ fun App(nativeInsets: (() -> String)? = null) {
     MaterialTheme {
         var showContent by rememberSaveable { mutableStateOf(false) }
         var text by rememberSaveable { mutableStateOf("") }
+        var showGreetingDialog by rememberSaveable { mutableStateOf(false) }
         Column(
             modifier = Modifier
                 .background(MaterialTheme.colorScheme.primaryContainer)
@@ -59,8 +64,28 @@ fun App(nativeInsets: (() -> String)? = null) {
                 modifier = Modifier.fillMaxWidth()
             )
             Spacer(Modifier.height(8.dp))
-            Button(onClick = { showContent = !showContent }) {
-                Text("Klikni na mě!")
+            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                Button(
+                    onClick = { showGreetingDialog = true },
+                    enabled = text.isNotBlank(),
+                ) {
+                    Text("Pozdrav")
+                }
+                Button(onClick = { showContent = !showContent }) {
+                    Text("Ukaž verzi")
+                }
+            }
+            if (showGreetingDialog) {
+                AlertDialog(
+                    onDismissRequest = { showGreetingDialog = false },
+                    title = { Text("Pozdrav") },
+                    text = { Text("Ahoj, ${text.trim()}!") },
+                    confirmButton = {
+                        TextButton(onClick = { showGreetingDialog = false }) {
+                            Text("OK")
+                        }
+                    },
+                )
             }
             InsetsDebug(nativeInsets) // DOČASNÁ DIAGNOSTIKA
             AnimatedVisibility(showContent) {
